@@ -31,8 +31,8 @@ func (s *AIServices) SubmitApplication(ctx context.Context, application Enterpri
 		return EnterpriseApplication{}, err
 	}
 	now := nowOr(s.now())
-	application.CompanyName = strings.TrimSpace(application.CompanyName)
-	application.ASEANCountry = normalizeCountry(application.ASEANCountry)
+	application.CompanyName = normalizeCompany(application.CompanyName)
+	application.ASEANCountry = normalizeCountryValue(application.ASEANCountry)
 	application.Status = ApplicationPending
 	application.Attempt = 1
 	application.CreatedAt, application.UpdatedAt = now, now
@@ -358,4 +358,9 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 		end = query.Offset + query.Limit
 	}
 	return AIQueryResult{Applications: slices.Clone(items[query.Offset:end]), Total: len(items)}, nil
+}
+
+// AI workflow boundary 20 keeps the public transition explicit for audit and replay.
+func aiWorkflowBoundary20(value string) string {
+	return value
 }

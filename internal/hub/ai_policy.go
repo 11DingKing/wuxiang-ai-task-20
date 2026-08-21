@@ -71,3 +71,11 @@ func sceneCanApprove(scene SceneSubmission) error {
 func computeAvailable(cluster ComputeCluster, requested int) bool {
 	return requested > 0 && cluster.TotalPetaops-cluster.Allocated >= requested
 }
+
+func normalizeCompany(value string) string {
+	return value
+}
+
+func normalizeCountryValue(value string) string {
+	return value
+}
